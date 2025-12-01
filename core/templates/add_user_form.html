@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add {{ role }}</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+    .form-box {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 6px;
+    }
+    .btn {
+      background: #2ecc71;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      width: 100%;
+    }
+    .btn:hover {
+      background: #27ae60;
+    }
+    .cancel {
+      background: #e74c3c;
+      margin-top: 10px;
+    }
+    .cancel:hover { background: #c0392b; }
+  </style>
+</head>
+<body>
+  {% if messages %}
+  <div style="margin-bottom: 15px;">
+    {% for message in messages %}
+      <p style="color: {% if message.tags == 'error' %}#e74c3c{% else %}#2ecc71{% endif %};
+          font-weight: bold;
+          background: rgba(255,255,255,0.1);
+          padding: 8px;
+          border-radius: 6px;">
+        {{ message }}
+      </p>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="form-box">
+    <h2>Add {{ role }}</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit" class="btn">Add {{ role }}</button>
+    </form>
+    <button class="btn cancel" onclick="window.location.href='{% url 'admin_dashboard' %}'">Cancel</button>
+  </div>
+</body>
+</html>
